@@ -1,5 +1,5 @@
 <?php
-require 'db.php';
+require __DIR__ . '/../includes/database.php';
 
 $id = $_POST['id'];
 $status = $_POST['status'];

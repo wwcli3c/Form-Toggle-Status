@@ -1,5 +1,5 @@
 <?php
-require 'db.php';
+require __DIR__ . '/../includes/database.php';
 
 $name = $_POST['name'];
 $age = $_POST['age'];

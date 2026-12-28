@@ -1,5 +1,5 @@
 function fetchUsers() {
-  fetch("fetch.php")
+  fetch("api/list_users.php")
     .then(res => res.text())
     .then(data => {
       document.getElementById("userTable").innerHTML = data;
@@ -13,7 +13,7 @@ function attachToggleHandlers() {
       const id = this.dataset.id;
       const status = this.dataset.status;
 
-      fetch("toggle.php", {
+      fetch("api/toggle_status.php", {
         method: "POST",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
         body: `id=${id}&status=${status}`
@@ -28,7 +28,7 @@ document.getElementById("userForm").addEventListener("submit", function (e) {
   e.preventDefault();
   const formData = new FormData(this);
 
-  fetch("process.php", {
+  fetch("api/create_user.php", {
     method: "POST",
     body: formData
   })

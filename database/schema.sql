@@ -1,0 +1,9 @@
+CREATE DATABASE IF NOT EXISTS user_form;
+USE user_form;
+
+CREATE TABLE IF NOT EXISTS users (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100),
+    age INT,
+    status TINYINT DEFAULT 0
+);

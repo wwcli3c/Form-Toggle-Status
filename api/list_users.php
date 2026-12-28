@@ -1,5 +1,5 @@
 <?php
-require 'db.php';
+require __DIR__ . '/../includes/database.php';
 
 $sql = "SELECT * FROM users ORDER BY id DESC";
 $result = $conn->query($sql);
