@@ -1,12 +1,9 @@
 <?php
-$host = "localhost";
-$user = "root";
-$password = "e112233E";
-$dbname = "user_form";
+$config = require __DIR__ . '/config.php';
 
-$conn = new mysqli($host, $user, $password, $dbname);
+$conn = new mysqli($config['host'], $config['user'], $config['password'], $config['database']);
 
 if ($conn->connect_error) {
-    die("Connection failed: " . $conn->connect_error);
+    http_response_code(500);
+    die("Connection failed");
 }
-?>

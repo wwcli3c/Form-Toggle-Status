@@ -1,30 +1,33 @@
-# Form Toggle Status - PHP + MySQL + Ajax
+# Form with Live Status Toggle
 
-A simple web project using PHP and MySQL that allows users to submit their name and age through a one-line form. The data is stored in a MySQL database and displayed in a dynamic table. Each record includes a "Toggle" button to switch the status between 0 and 1 without reloading the page, using JavaScript and Ajax.
+A small full-stack exercise. It saves form entries to MySQL and lets the user switch each entry's status without reloading the page.
 
-# Features
+![PHP](https://img.shields.io/badge/PHP-777BB4?style=flat-square&logo=php&logoColor=white)
+![MySQL](https://img.shields.io/badge/MySQL-4479A1?style=flat-square&logo=mysql&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=flat-square&logo=javascript&logoColor=black)
 
-- One-line input form (name + age)
-- Stores data in a MySQL database
-- Displays all records in a table
-- "Toggle" button to switch the status per record
-- Instant update using JavaScript + Ajax (no page refresh)
+![Form with a table of saved entries](image/Screenshot1.png)
 
-# Technologies Used
+## How it works
 
-- HTML, CSS, JavaScript (Vanilla)
-- PHP (MySQLi)
-- MySQL database
-- Ajax for live interaction
+The page sends requests with `fetch` and redraws only the table. PHP writes to MySQL using prepared statements.
 
- Database Setup
+| File | Purpose |
+|---|---|
+| `process.php` | Save a name and age |
+| `fetch.php` | Return the entries as a table |
+| `toggle.php` | Switch a status between 0 and 1 |
+| `db.php` | Open the database connection |
 
-1. Create a database named `user_form`.
-2. Run the following SQL in phpMyAdmin or your MySQL console:
+## Getting started
+
+You need PHP with MySQLi and a MySQL server; XAMPP provides both.
+
+1. Copy this folder into your web root, such as `htdocs/task`.
+2. Create the database:
 
 ```sql
 CREATE DATABASE user_form;
-
 USE user_form;
 
 CREATE TABLE users (
@@ -34,4 +37,11 @@ CREATE TABLE users (
     status TINYINT DEFAULT 0
 );
 ```
-# Final Step Open XAMPP -->Start (Apache) and (Mysql) Modules after that Open your browser and run the project: http://localhost/task/index.html
+
+3. Copy `config.example.php` to `config.php` and enter your database settings.
+4. Open `http://localhost/task/index.html`.
+
+## Next steps
+
+- Validate input on the server
+- Return JSON and build the table in the browser
